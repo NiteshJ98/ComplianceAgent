@@ -6,7 +6,7 @@ from step8_guarded import run_compliance_check
 DELAY_SECONDS = 3       # be gentle with free-tier rate limits
 
 def main():
-    cases = json.load(open("eval_cases.json"))
+    cases = json.load(open("eval/eval_cases.json"))
     rows = []
     for c in cases:
         started = time.time()
@@ -39,7 +39,7 @@ def main():
     print("Mismatches:", dict(Counter((r["expected"], r["got"]) for r in rows if r["got"] != r["expected"])))
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    json.dump(rows, open(f"eval_results_{stamp}.json", "w"), indent=2)
+    json.dump(rows, open(f"eval/results/eval_results_{stamp}.json", "w"), indent=2)
     print(f"Saved eval_results_{stamp}.json")
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import re
 import chromadb
 from pypdf import PdfReader
 
-PDF_PATH="sample_policy.pdf"
+PDF_PATH="data/sample_policy.pdf"
 
 
 reader = PdfReader(PDF_PATH)

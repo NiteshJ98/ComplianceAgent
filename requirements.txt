@@ -1,0 +1,8 @@
+groq
+langgraph
+langchain-groq
+langchain-core
+chromadb
+pypdf
+pydantic
+python-dotenv

@@ -7,7 +7,7 @@ from step1_agent import MODEL
 from step7_loop import app, MAX_RETRIES
 import policy_store
 
-POLICY_PDF = "sample_policy.pdf"
+POLICY_PDF = "data/sample_policy.pdf"
 
 def run_audited_check(task: str):
     config = {"llm_model": MODEL, "max_retries": MAX_RETRIES,
