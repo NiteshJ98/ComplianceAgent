@@ -1,0 +1,87 @@
+{
+  "report_id": "20261227-152246",
+  "created_at": "2026-12-27T15:22:46+00:00",
+  "request": "A CT scan was performed in the ER with no prior authorization. Is it compliant?",
+  "status": "compliant",
+  "reasons": [
+    "The CT scan was performed in the emergency department, which is an emergency setting. Policy 4.3 states that CT scans need prior authorization only when not performed in an emergency setting, and Policy 1.1 clarifies that emergency services never require prior authorization. Therefore, the lack of prior authorization is compliant."
+  ],
+  "verdict_reasoning": "The CT scan was performed in the emergency department, which is an emergency setting. Policy 4.3 states that CT scans need prior authorization only when not performed in an emergency setting, and Policy 1.1 clarifies that emergency services never require prior authorization. Therefore, the lack of prior authorization is compliant.",
+  "citations": [
+    {
+      "policy_id": "4.3",
+      "quote": "CT scans require prior authorization unless performed in an emergency setting as described in Policy 1.1."
+    },
+    {
+      "policy_id": "1.1",
+      "quote": "Emergency services never require prior authorization. This applies to ambulance transport and emergency room visits, whether the provider is in-network or out-of-network."
+    }
+  ],
+  "evidence": [
+    {
+      "policy_id": "1.1",
+      "text": "Emergency services never require prior authorization. This applies to ambulance transport and emergency room visits, whether the provider is in-network or out-of-network.",
+      "distance": 0.298,
+      "found_by": [
+        "emergency prior authorization",
+        "ER prior authorization"
+      ]
+    },
+    {
+      "policy_id": "4.2",
+      "text": "MRI scans require prior authorization. Requests must be submitted at least 3 business days before the scheduled scan and include the clinical justification.",
+      "distance": 0.57,
+      "found_by": [
+        "CT scan"
+      ]
+    },
+    {
+      "policy_id": "4.3",
+      "text": "CT scans require prior authorization unless performed in an emergency setting as described in Policy 1.1. Section 5: Hospital Care",
+      "distance": 0.394,
+      "found_by": [
+        "CT scan",
+        "emergency prior authorization",
+        "ER prior authorization"
+      ]
+    },
+    {
+      "policy_id": "5.1",
+      "text": "Planned inpatient admissions require prior authorization at least 5 business days before admission.",
+      "distance": 0.505,
+      "found_by": [
+        "emergency prior authorization",
+        "ER prior authorization"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "queries": [
+        "CT scan",
+        "emergency prior authorization",
+        "ER prior authorization"
+      ],
+      "clauses_retrieved": [
+        "4.3",
+        "4.2",
+        "1.1",
+        "5.1"
+      ],
+      "proposed_verdict": "pass",
+      "critic_approved": true,
+      "critic_issues": []
+    }
+  ],
+  "config": {
+    "llm_model": "openai/gpt-oss-120b",
+    "max_retries": 2,
+    "retrieval_max_distance": 0.6,
+    "output_strict_distance": 0.45
+  },
+  "policy_document": {
+    "file": "sample_policy.pdf",
+    "sha256": "10e4c54637317652169a029189c07d96a536f4361241bc1f70e4548ad5cfc883"
+  }
+}
